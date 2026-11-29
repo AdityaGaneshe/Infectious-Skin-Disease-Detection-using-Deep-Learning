@@ -1,0 +1,10 @@
+{
+  "Model": "ResNet50",
+  "Accuracy": 0.9124087591240876,
+  "Precision_macro": 0.8801849075462269,
+  "Recall_macro": 0.9216008771929824,
+  "F1_macro": 0.8939467440702262,
+  "Params_M": 23.516228,
+  "Train_time_min": 2.063962686061859,
+  "Epochs_run": 17
+}

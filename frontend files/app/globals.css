@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm off-white background */
+    --background: 40 40% 98%;
+    --background-secondary: 42 36% 95%;
+    --foreground: 215 38% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 38% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 38% 18%;
+
+    /* Muted teal primary accent */
+    --primary: 178 32% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 178 36% 92%;
+
+    /* Soft blue surfaces */
+    --secondary: 205 40% 94%;
+    --secondary-foreground: 215 38% 18%;
+
+    --muted: 42 24% 93%;
+    --muted-foreground: 215 14% 42%;
+
+    --accent: 178 30% 90%;
+    --accent-foreground: 215 38% 18%;
+
+    /* Coral for warnings / uncertain */
+    --warning: 14 78% 58%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 20 70% 95%;
+
+    /* Amber for non-normal predictions */
+    --amber: 36 78% 52%;
+    --amber-foreground: 0 0% 100%;
+    --amber-soft: 38 80% 95%;
+
+    --success: 158 42% 38%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 160 40% 93%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 42 20% 88%;
+    --input: 42 20% 86%;
+    --ring: 178 32% 36%;
+
+    --chart-1: 178 32% 36%;
+    --chart-2: 205 45% 55%;
+    --chart-3: 36 78% 52%;
+    --chart-4: 14 78% 58%;
+    --chart-5: 215 14% 42%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* Subtle restrained animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+@keyframes scan-line {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.animate-fade-in { animation: fade-in 0.5s ease-out both; }
+.animate-scale-in { animation: scale-in 0.4s ease-out both; }
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-in-out infinite; }
+.animate-scan-line { animation: scan-line 2.4s ease-in-out infinite; }
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(var(--muted-foreground) / 0.08), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

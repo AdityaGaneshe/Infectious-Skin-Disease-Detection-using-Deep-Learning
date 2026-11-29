@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Illustrative skin texture with deep-seated lesions with central umbilication">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#f2cfae"/>
+      <stop offset="100%" stop-color="#d99a78"/>
+    </radialGradient>
+    <radialGradient id="lesion" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#7a4a36"/>
+      <stop offset="45%" stop-color="#a85f44"/>
+      <stop offset="80%" stop-color="#c97f5e"/>
+      <stop offset="100%" stop-color="#e0a982" stop-opacity="0.5"/>
+    </radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.6  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.08 0"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" filter="url(#noise)"/>
+  <g>
+    <g transform="translate(110 90)"><circle r="22" fill="url(#lesion)"/><circle r="6" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(220 70)"><circle r="18" fill="url(#lesion)"/><circle r="5" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(300 130)"><circle r="24" fill="url(#lesion)"/><circle r="7" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(160 180)"><circle r="26" fill="url(#lesion)"/><circle r="7" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(70 200)"><circle r="16" fill="url(#lesion)"/><circle r="4" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(260 210)"><circle r="20" fill="url(#lesion)"/><circle r="6" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(330 230)"><circle r="14" fill="url(#lesion)"/><circle r="4" fill="#5a3526" fill-opacity="0.6"/></g>
+    <g transform="translate(120 250)"><circle r="13" fill="url(#lesion)"/><circle r="4" fill="#5a3526" fill-opacity="0.6"/></g>
+  </g>
+</svg>

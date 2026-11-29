@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="Confusion matrix for DenseNet121 on the project test set. Rows are true labels, columns are predicted labels. Diagonal values are highest.">
+  <rect width="640" height="640" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- axis labels -->
+    <text x="320" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2d3d">Predicted label</text>
+    <text x="36" y="320" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2d3d" transform="rotate(-90 36 320)">True label</text>
+
+    <!-- column headers -->
+    <g font-size="14" fill="#475569" text-anchor="middle">
+      <text x="250" y="96">Chickenpox</text>
+      <text x="360" y="96">Measles</text>
+      <text x="470" y="96">Monkeypox</text>
+      <text x="580" y="96">Normal</text>
+    </g>
+    <!-- row headers -->
+    <g font-size="14" fill="#475569" text-anchor="end">
+      <text x="176" y="158">Chickenpox</text>
+      <text x="176" y="278">Measles</text>
+      <text x="176" y="398">Monkeypox</text>
+      <text x="176" y="518">Normal</text>
+    </g>
+
+    <!-- cells: value, fill intensity ~ value -->
+    <!-- row 1: 39 1 2 0 (row sum 42) -->
+    <rect x="200" y="120" width="100" height="100" fill="#0f766e" fill-opacity="0.93"/>
+    <rect x="310" y="120" width="100" height="100" fill="#0f766e" fill-opacity="0.10"/>
+    <rect x="420" y="120" width="100" height="100" fill="#0f766e" fill-opacity="0.18"/>
+    <rect x="530" y="120" width="100" height="100" fill="#f1f5f9"/>
+    <!-- row 2: 1 26 0 1 (28) -->
+    <rect x="200" y="240" width="100" height="100" fill="#0f766e" fill-opacity="0.12"/>
+    <rect x="310" y="240" width="100" height="100" fill="#0f766e" fill-opacity="0.70"/>
+    <rect x="420" y="240" width="100" height="100" fill="#f1f5f9"/>
+    <rect x="530" y="240" width="100" height="100" fill="#0f766e" fill-opacity="0.12"/>
+    <!-- row 3: 2 1 40 0 (43) -->
+    <rect x="200" y="360" width="100" height="100" fill="#0f766e" fill-opacity="0.18"/>
+    <rect x="310" y="360" width="100" height="100" fill="#0f766e" fill-opacity="0.10"/>
+    <rect x="420" y="360" width="100" height="100" fill="#0f766e" fill-opacity="0.96"/>
+    <rect x="530" y="360" width="100" height="100" fill="#f1f5f9"/>
+    <!-- row 4: 0 1 0 23 (24) -->
+    <rect x="200" y="480" width="100" height="100" fill="#f1f5f9"/>
+    <rect x="310" y="480" width="100" height="100" fill="#0f766e" fill-opacity="0.10"/>
+    <rect x="420" y="480" width="100" height="100" fill="#f1f5f9"/>
+    <rect x="530" y="480" width="100" height="100" fill="#0f766e" fill-opacity="0.62"/>
+
+    <!-- cell values -->
+    <g font-size="22" font-weight="600" text-anchor="middle">
+      <text x="250" y="178" fill="#ffffff">39</text>
+      <text x="360" y="178" fill="#0f766e">1</text>
+      <text x="470" y="178" fill="#0f766e">2</text>
+      <text x="580" y="178" fill="#94a3b8">0</text>
+
+      <text x="250" y="298" fill="#0f766e">1</text>
+      <text x="360" y="298" fill="#ffffff">26</text>
+      <text x="470" y="298" fill="#94a3b8">0</text>
+      <text x="580" y="298" fill="#0f766e">1</text>
+
+      <text x="250" y="418" fill="#0f766e">2</text>
+      <text x="360" y="418" fill="#0f766e">1</text>
+      <text x="470" y="418" fill="#ffffff">40</text>
+      <text x="580" y="418" fill="#94a3b8">0</text>
+
+      <text x="250" y="538" fill="#94a3b8">0</text>
+      <text x="360" y="538" fill="#0f766e">1</text>
+      <text x="470" y="538" fill="#94a3b8">0</text>
+      <text x="580" y="538" fill="#ffffff">23</text>
+    </g>
+  </g>
+</svg>

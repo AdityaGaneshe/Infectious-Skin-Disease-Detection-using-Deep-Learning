@@ -233,18 +233,15 @@ After running the notebook, figures are saved to `outputs/figures/`.
 .
 ├── Infectious_Skin_Disease_Detection.ipynb   # Complete pipeline notebook
 ├── README.md
-├── requirements.txt
-├── LICENSE
-├── data/                                     # Downloaded dataset (not tracked)
+├── backend/                                  # FastAPI inference service
+├── frontend files/                           # Next.js web interface
 └── outputs/
-    ├── models/                               # Best checkpoint of each model (*_best.pth)
+    ├── models/
+    │   └── DenseNet121_best.pth               # Selected inference checkpoint
     ├── results/
-    │   ├── clean_dataset.csv
-    │   ├── preprocessed_dataset.csv
-    │   ├── split_train.csv / split_val.csv / split_test.csv
+    │   ├── config.json
     │   ├── model_comparison.csv
     │   ├── class_names.json
-    │   ├── config.json
     │   └── per-model history, meta, metrics and classification reports
     └── figures/
         ├── class_distribution_raw.png
@@ -254,6 +251,9 @@ After running the notebook, figures are saved to `outputs/figures/`.
         ├── model_comparison.png
         └── per-model training curves and confusion matrices
 ```
+
+Raw datasets, generated preprocessing files, local caches and the remaining
+model checkpoints are intentionally kept out of version control.
 
 ### Notebook modules
 
@@ -331,6 +331,51 @@ Then run the cells in order. The notebook will:
 4. Fine-tune and evaluate all four models.
 5. Save checkpoints, metrics and figures under `outputs/`.
 
+### Run the web application locally
+
+The repository also contains a Next.js interface and a FastAPI inference
+service. Start the API from the repository root in one terminal:
+
+```powershell
+py -3.10 -m pip install -r backend\requirements.txt
+py -3.10 -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+Start the frontend from another terminal:
+
+```powershell
+cd "frontend files"
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. The API loads the tracked
+`outputs/models/DenseNet121_best.pth` checkpoint. The other checkpoints, raw
+datasets, generated preprocessing files, local caches and frontend build files
+are intentionally excluded by `.gitignore`.
+
+### Deploy the web application
+
+Vercel can host the Next.js frontend, but it is not the inference runtime for
+this project. PyTorch and the FastAPI service must be deployed separately on a
+Python-capable host such as Render, Railway or Hugging Face Spaces.
+
+For Vercel:
+
+1. Import this repository.
+2. Set the Vercel **Root Directory** to `frontend files`.
+3. Use the default Next.js build settings.
+4. Add `NEXT_PUBLIC_API_BASE_URL` with the public URL of the deployed FastAPI service.
+
+For the API host, configure `CORS_ORIGINS` with the Vercel deployment URL, for
+example `https://your-project.vercel.app`. The API exposes `GET /health`,
+`GET /api/model-info` and `POST /api/predict`.
+
+The Vercel frontend and Python API are separate deployments. Setting only the
+Vercel project will publish the interface, but image screening will work
+globally only after the FastAPI service is also deployed and its URL is set in
+Vercel.
+
 ### Core snippets
 
 <details>
@@ -380,7 +425,7 @@ scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=25)
 | Aspect | Detail |
 |:-------|:-------|
 | Random seed | 42 (split, training) |
-| Splits | Saved as CSV files in `outputs/results/` |
+| Splits | Generated locally as CSV files in `outputs/results/` |
 | Configuration | Saved to `outputs/results/config.json` |
 | Run count | Each model trained once on a single split |
 | Hardware | NVIDIA RTX 4050 Laptop GPU (6 GB), Windows |

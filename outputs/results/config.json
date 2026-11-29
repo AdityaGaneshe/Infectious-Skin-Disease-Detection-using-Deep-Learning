@@ -1,0 +1,49 @@
+{
+  "CFG": {
+    "img_size": 224,
+    "batch_size": 32,
+    "epochs": 25,
+    "patience": 7,
+    "num_workers": 0,
+    "val_size": 0.15,
+    "test_size": 0.15,
+    "label_smoothing": 0.1,
+    "weight_decay": 0.01
+  },
+  "MODELS": {
+    "ResNet50": {
+      "timm_name": "resnet50",
+      "lr": 0.0002
+    },
+    "DenseNet121": {
+      "timm_name": "densenet121",
+      "lr": 0.0002
+    },
+    "EfficientNet_B0": {
+      "timm_name": "efficientnet_b0",
+      "lr": 0.0003
+    },
+    "ConvNeXt_Tiny": {
+      "timm_name": "convnext_tiny",
+      "lr": 0.0001
+    }
+  },
+  "SEED": 42,
+  "classes": [
+    "Chickenpox",
+    "Measles",
+    "Monkeypox",
+    "Normal"
+  ],
+  "preprocessing": {
+    "size": 256,
+    "mode": "resize",
+    "color_constancy": true,
+    "clahe": false
+  },
+  "splits": {
+    "train": 635,
+    "val": 136,
+    "test": 137
+  }
+}

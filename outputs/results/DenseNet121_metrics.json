@@ -1,0 +1,10 @@
+{
+  "Model": "DenseNet121",
+  "Accuracy": 0.927007299270073,
+  "Precision_macro": 0.9048400673400673,
+  "Recall_macro": 0.9298345295055821,
+  "F1_macro": 0.9140157945349919,
+  "Params_M": 6.957956,
+  "Train_time_min": 1.9474385817845663,
+  "Epochs_run": 14
+}

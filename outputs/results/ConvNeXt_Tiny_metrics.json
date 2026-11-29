@@ -1,0 +1,10 @@
+{
+  "Model": "ConvNeXt_Tiny",
+  "Accuracy": 0.927007299270073,
+  "Precision_macro": 0.9143049932523617,
+  "Recall_macro": 0.9170504385964912,
+  "F1_macro": 0.9080156500802569,
+  "Params_M": 27.823204,
+  "Train_time_min": 1.5938783566157022,
+  "Epochs_run": 12
+}

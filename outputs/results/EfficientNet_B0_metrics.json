@@ -1,0 +1,10 @@
+{
+  "Model": "EfficientNet_B0",
+  "Accuracy": 0.8613138686131386,
+  "Precision_macro": 0.8115909090909091,
+  "Recall_macro": 0.8776614832535885,
+  "F1_macro": 0.8316134316134316,
+  "Params_M": 4.012672,
+  "Train_time_min": 2.647828749815623,
+  "Epochs_run": 21
+}

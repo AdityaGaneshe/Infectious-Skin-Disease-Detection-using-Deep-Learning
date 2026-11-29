@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Sample skin lesion image for demonstration">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#f3cda6"/>
+      <stop offset="100%" stop-color="#d99a78"/>
+    </radialGradient>
+    <radialGradient id="lesion" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#6e4232"/>
+      <stop offset="45%" stop-color="#a35c42"/>
+      <stop offset="80%" stop-color="#c47b5a"/>
+      <stop offset="100%" stop-color="#e0a982" stop-opacity="0.4"/>
+    </radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.6  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.07 0"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" filter="url(#noise)"/>
+  <g>
+    <g transform="translate(250 200)"><circle r="44" fill="url(#lesion)"/><circle r="12" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(440 160)"><circle r="34" fill="url(#lesion)"/><circle r="9" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(560 280)"><circle r="48" fill="url(#lesion)"/><circle r="13" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(330 360)"><circle r="50" fill="url(#lesion)"/><circle r="13" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(180 380)"><circle r="28" fill="url(#lesion)"/><circle r="7" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(540 440)"><circle r="36" fill="url(#lesion)"/><circle r="10" fill="#522f23" fill-opacity="0.55"/></g>
+    <g transform="translate(120 240)"><circle r="22" fill="url(#lesion)"/><circle r="6" fill="#522f23" fill-opacity="0.55"/></g>
+  </g>
+</svg>

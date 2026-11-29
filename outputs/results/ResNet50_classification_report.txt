@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+  Chickenpox     0.7391    0.8947    0.8095        19
+     Measles     0.8333    1.0000    0.9091        15
+   Monkeypox     1.0000    0.7917    0.8837        48
+      Normal     0.9483    1.0000    0.9735        55
+
+    accuracy                         0.9124       137
+   macro avg     0.8802    0.9216    0.8939       137
+weighted avg     0.9248    0.9124    0.9122       137

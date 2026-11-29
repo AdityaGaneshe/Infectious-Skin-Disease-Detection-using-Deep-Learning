@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Illustrative skin texture with flat blotchy red patches">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#f4d6b8"/>
+      <stop offset="100%" stop-color="#e3ad88"/>
+    </radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.6  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.08 0"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" filter="url(#noise)"/>
+  <g fill="#d06b54" fill-opacity="0.32" stroke="#b85a44" stroke-opacity="0.25">
+    <path d="M40 70 Q90 40 140 75 Q120 120 70 130 Q30 110 40 70Z"/>
+    <path d="M160 50 Q230 30 280 80 Q250 130 190 120 Q150 95 160 50Z"/>
+    <path d="M290 90 Q360 70 380 130 Q350 180 300 160 Q270 120 290 90Z"/>
+    <path d="M70 170 Q140 150 180 190 Q150 240 90 230 Q50 210 70 170Z"/>
+    <path d="M210 200 Q290 180 330 230 Q300 270 240 260 Q200 240 210 200Z"/>
+    <path d="M30 240 Q80 220 110 260 Q70 290 40 280 Q15 265 30 240Z"/>
+  </g>
+</svg>

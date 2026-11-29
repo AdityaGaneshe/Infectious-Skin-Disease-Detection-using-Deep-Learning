@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Illustrative skin texture with small scattered blisters">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#f6d9b8"/>
+      <stop offset="100%" stop-color="#e6b88e"/>
+    </radialGradient>
+    <radialGradient id="blister" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fff6e6" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#f3c9a0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#d98a6a" stop-opacity="0.55"/>
+    </radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.6  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.08 0"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" filter="url(#noise)"/>
+  <g fill="url(#blister)" stroke="#c97a5a" stroke-opacity="0.4" stroke-width="1">
+    <circle cx="90" cy="80" r="11"/>
+    <circle cx="150" cy="60" r="8"/>
+    <circle cx="200" cy="110" r="13"/>
+    <circle cx="250" cy="70" r="9"/>
+    <circle cx="300" cy="120" r="10"/>
+    <circle cx="120" cy="160" r="12"/>
+    <circle cx="180" cy="200" r="10"/>
+    <circle cx="240" cy="180" r="14"/>
+    <circle cx="300" cy="220" r="9"/>
+    <circle cx="60" cy="140" r="8"/>
+    <circle cx="330" cy="180" r="11"/>
+    <circle cx="100" cy="230" r="9"/>
+    <circle cx="210" cy="250" r="8"/>
+    <circle cx="340" cy="60" r="7"/>
+  </g>
+</svg>
